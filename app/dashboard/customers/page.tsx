@@ -221,7 +221,7 @@ export default function CustomersPage() {
         const customer = row.original;
         return (
           <div className="space-y-1">
-            <Badge variant={status === 'active' ? 'success' : 'secondary'}>
+            <Badge variant={status === 'active' ? 'default' : 'secondary'}>
               {status}
             </Badge>
             {customer.acceptsMarketing && (

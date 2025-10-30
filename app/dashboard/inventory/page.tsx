@@ -130,11 +130,11 @@ export default function InventoryPage() {
     if (item.available === 0) {
       return <Badge variant="destructive">Out of Stock</Badge>;
     } else if (item.available <= 10) {
-      return <Badge variant="warning">Low Stock</Badge>;
+      return <Badge variant="outline">Low Stock</Badge>;
     } else if (item.available <= 20) {
       return <Badge variant="secondary">Medium Stock</Badge>;
     } else {
-      return <Badge variant="success">In Stock</Badge>;
+      return <Badge variant="default">In Stock</Badge>;
     }
   };
 

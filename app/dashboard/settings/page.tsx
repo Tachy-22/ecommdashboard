@@ -270,7 +270,7 @@ export default function SettingsPage() {
                       </div>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <Badge variant="success">Active</Badge>
+                      <Badge variant="default">Active</Badge>
                       <Switch defaultChecked />
                     </div>
                   </div>

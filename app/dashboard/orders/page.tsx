@@ -61,7 +61,7 @@ export default function OrdersPage() {
       setGlobalLoading(true);
       await MockApiService.updateOrderStatus(orderId, status);
       setOrders(prev => prev.map(order => 
-        order.id === orderId ? { ...order, status } : order
+        order.id === orderId ? { ...order, status: status as any } : order
       ));
     } catch (error) {
       console.error('Failed to update order status:', error);

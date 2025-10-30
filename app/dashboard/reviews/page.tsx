@@ -61,7 +61,7 @@ export default function ReviewsPage() {
       setGlobalLoading(true);
       await MockApiService.updateReviewStatus(reviewId, status);
       setReviews(prev => prev.map(review => 
-        review.id === reviewId ? { ...review, status } : review
+        review.id === reviewId ? { ...review, status: status as any } : review
       ));
     } catch (error) {
       console.error('Failed to update review status:', error);

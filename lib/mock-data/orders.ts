@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
-import { Order, OrderItem, OrderStatus, PaymentStatus, FulfillmentStatus } from '../types';
+import { Order, OrderItem, OrderStatus, PaymentStatus, FulfillmentStatus, Product, Customer } from '../types';
 
-function generateOrderItems(orderId: string, products: any[]): OrderItem[] {
+function generateOrderItems(orderId: string, products: Product[]): OrderItem[] {
   const itemCount = faker.number.int({ min: 1, max: 5 });
   const items: OrderItem[] = [];
   
@@ -26,7 +26,7 @@ function generateOrderItems(orderId: string, products: any[]): OrderItem[] {
   return items;
 }
 
-function generateOrder(customers: any[], products: any[]): Order {
+function generateOrder(customers: Customer[], products: Product[]): Order {
   const customer = faker.helpers.arrayElement(customers);
   const items = generateOrderItems(faker.string.uuid(), products);
   const subtotal = items.reduce((sum, item) => sum + item.total, 0);

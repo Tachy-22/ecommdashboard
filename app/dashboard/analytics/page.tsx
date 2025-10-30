@@ -283,8 +283,8 @@ export default function AnalyticsPage() {
                   {analytics?.conversionRate?.current?.toFixed(1) || 0}%
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {analytics?.conversionRate?.changePercentage > 0 ? '+' : ''}
-                  {analytics?.conversionRate?.changePercentage?.toFixed(1) || 0}% 
+                  {(analytics?.conversionRate?.changePercentage ?? 0) > 0 ? '+' : ''}
+                  {analytics?.conversionRate?.changePercentage?.toFixed(1) ?? '0'}% 
                   vs previous period
                 </p>
               </div>
